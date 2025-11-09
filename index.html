@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TO DO LIST</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style2.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="left">
+          <button class="icon-btn">▦</button>
+          <div class="date-block">
+            <div class="today-label">Today</div>
+            <div class="task-count">
+              <span id="tasksCount">0</span>
+              Tasks
+            </div>
+          </div>
+        </div>
+        <div class="center">
+          <div class="today-date" id="todayFullDate">-</div>
+        </div>
+        <div class="right">
+          <button class="ghost-btn" id="addNewBtn">Add New</button>
+          <button class="icon-btn" id="settingsBtn" aria-label="settings">
+            &#9881;
+          </button>
+        </div>
+      </header>
+
+      <!--Date pills (today + next 3 days)-->
+      <nav class="date-pills" id="datePills"></nav>
+
+      <!--Task list-->
+      <section class="task">
+        <h2 class="section-title">My Task</h2>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+        <div class="empty" id="emptyState" hidden>
+          <div>No task for this day</div>
+          <button class="primary-btn" id="emptyAddBtn">Create a Task</button>
+        </div>
+      </section>
+    </div>
+
+    <!--Floating add button (mobile)-->
+    <button class="fab" id="fabAdd" aria-label="Add Task">+</button>
+
+    <!--Modal: Create/Edith Task-->
+    <div
+      class="modal"
+      id="taskModal"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <button class="icon-btn" id="closeModal" aria-label="Close">←</button>
+          <h3 id="modalTitle">Create Task</h3>
+          <div class="spacer"></div>
+        </div>
+
+        <form id="taskForm" class="form">
+          <div class="form-row two">
+            <label>
+              <span>Category</span>
+              <select id="taskCategory" required>
+                <option value="Idea">Idea</option>
+                <option value="Work">Work</option>
+                <option value="Food">Food</option>
+                <option value="Sport">Sport</option>
+                <option value="Music">Music</option>
+                <option value="Personal">Personal</option>
+              </select>
+            </label>
+            <label>
+              <span>Date</span>
+              <input type="date" id="taskDate" required />
+            </label>
+          </div>
+
+          <div class="form-row two">
+            <label>
+              <span>Start</span>
+              <input type="time" id="taskStart" />
+            </label>
+            <label>
+              <span>End</span>
+              <input type="time" id="taskEnd" />
+            </label>
+          </div>
+
+          <label class="full">
+            <span>Title</span>
+            <input
+              type="text"
+              id="taskTitle"
+              placeholder="e.g, Attend meeting"
+              required
+            />
+          </label>
+
+          <label class="full">
+            <span>Description</span>
+            <textarea
+              id="taskDesc"
+              placeholder="Optional details..."
+            ></textarea>
+          </label>
+
+          <input type="hidden" id="taskId" />
+
+          <button class="primary-btn wide" type="submit" id="submitBtn">
+            Create Task
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <template id="taskItemTemplate">
+      <li class="task-item">
+        <label class="check">
+          <input type="checkbox" class="task-check" />
+          <span class="custom-checkbox"></span>
+        </label>
+
+        <div class="task-main">
+          <div class="task-top">
+            <div class="task-time">
+              <span class="time-text"></span>
+              <span class="dot">•</span>
+              <span class="task-category"></span>
+            </div>
+            <div class="task-actions">
+              <button class="icon-btn edit-btn" title="Edit">✎</button>
+              <button class="icon-btn del-btn" title="Delete">🗑</button>
+            </div>
+          </div>
+          <div class="task-title"></div>
+          <div class="task-desc"></div>
+        </div>
+      </li>
+    </template>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
